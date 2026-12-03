@@ -211,6 +211,10 @@ const projectArchive = [
     category: "Online Systems / Real-Time",
     image: `${base}assets/project-multiplayer-world-v4.jpg`,
     alt: "Crowd facing a concert stage in a shared Unreal Engine world",
+    images: [
+      { src: `${base}assets/project-multiplayer-world-v4.jpg`, alt: "Multiplayer concert world cover image" },
+      { type: "video", src: `${base}assets/project-multiplayer-concert-video.mp4`, poster: `${base}assets/project-multiplayer-world-v4.jpg`, alt: "Video showing the Multiplayer Concert World" },
+    ],
     summary:
       "A browser-delivered UE5 concert experience combining synchronized players, high-density crowds, live interaction, and cinematic performance systems.",
     details: [
@@ -294,6 +298,10 @@ const projectArchive = [
     category: "Optimization · Runtime Systems",
     image: `${base}assets/project-crowd-v5.jpg`,
     alt: "Illustrative HISM mannequin crowd on a plain Unreal editor test level",
+    images: [
+      { src: `${base}assets/project-crowd-v5.jpg`, alt: "Advanced Crowd Manager cover image" },
+      { type: "video", src: `${base}assets/project-crowd-manager-video.mp4`, poster: `${base}assets/project-crowd-v5.jpg`, alt: "Video showing the Unreal Engine crowd manager" },
+    ],
     summary:
       "A GPU-oriented crowd system that renders thousands of higher-quality characters while preserving runtime control and player interaction.",
     details: [
@@ -310,6 +318,10 @@ const projectArchive = [
     category: "Concert Systems · Creative Tooling",
     image: `${base}assets/project-lighting-v2.jpg`,
     alt: "Concert stage lighting controlled by an artist-facing sequence editor",
+    images: [
+      { src: `${base}assets/project-lighting-v2.jpg`, alt: "Lighting sequence tools cover image" },
+      { type: "video", src: `${base}assets/project-lighting-sequence-video.mp4`, poster: `${base}assets/project-lighting-v2.jpg`, alt: "Video showing the concert lighting sequence tool" },
+    ],
     summary:
       "An artist-facing system for placing concert lights, authoring repeatable lighting sequences, and previewing complex stage behavior.",
     details: [
@@ -490,7 +502,7 @@ function ProjectImageGallery({ title, images }) {
         }
       }}
       onPointerDown={(event) => {
-        if (event.target.closest("button")) return;
+        if (event.target.closest("button, video")) return;
         gestureRef.current = { x: event.clientX, y: event.clientY };
         event.currentTarget.setPointerCapture(event.pointerId);
       }}
@@ -504,7 +516,19 @@ function ProjectImageGallery({ title, images }) {
       }}
       onPointerCancel={() => { gestureRef.current = null; }}
     >
-      <img src={images[imageIndex].src} alt={images[imageIndex].alt} loading="lazy" draggable={false} />
+      {images[imageIndex].type === "video" ? (
+        <video
+          key={images[imageIndex].src}
+          src={images[imageIndex].src}
+          poster={images[imageIndex].poster}
+          aria-label={images[imageIndex].alt}
+          controls
+          playsInline
+          preload="metadata"
+        />
+      ) : (
+        <img src={images[imageIndex].src} alt={images[imageIndex].alt} loading="lazy" draggable={false} />
+      )}
       <div className="directsplat-media__controls">
         <button type="button" onClick={() => move(-1)} aria-label={`Previous ${title} image`}><ArrowLeft size={28} /></button>
         <button type="button" onClick={() => move(1)} aria-label={`Next ${title} image`}><ArrowRight size={28} /></button>
@@ -547,7 +571,7 @@ function DirectSplatMedia() {
         }
       }}
       onPointerDown={(event) => {
-        if (event.target.closest("button")) return;
+        if (event.target.closest("button, video")) return;
         gestureRef.current = { x: event.clientX, y: event.clientY };
         event.currentTarget.setPointerCapture(event.pointerId);
       }}
